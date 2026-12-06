@@ -1,92 +1,58 @@
-"use client";
-import { motion } from "framer-motion";
-import {
-  slideInFromLeft,
-  slideInFromRight,
-  slideInFromTop,
-} from "../utils/motion";
-import { SparklesIcon } from "@heroicons/react/24/solid";
-import { SparklesPreview } from "./SparklesPreview";
+import CountUp from "./CountUp";
+import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
+
+const stats = [
+  { to: 2, prefix: "~", decimals: 0, label: "Years of experience" },
+  { to: 4, prefix: "", decimals: 0, label: "Companies worked with" },
+  { to: 98.43, prefix: "", decimals: 2, label: "Final university GPA" },
+  { to: 5, prefix: "", decimals: 0, label: "Certifications" },
+];
 
 const AboutMe: React.FC = () => {
   return (
-    <div id="about" className="lg:px-0 px-8  max-w-7xl mx-auto w-full">
-      <SparklesPreview>About me</SparklesPreview>
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        className="flex flex-col md:flex-row w-full z-[20] gap-8 mt-14"
-      >
-        <div className="h-full w-full flex flex-col gap-5 justify-center text-start">
-          <motion.div
-            variants={slideInFromTop}
-            className="Welcome-box py-[8px] px-[7px] border w-full sm:w-[250px] border-[#7042f88b] opacity-[0.9] flex items-center gap-2 bg-gradient-to-r from-purple-600 to-purple-900 rounded-lg shadow-lg"
-          >
-            <SparklesIcon className="text-[#ffcc00] h-6 w-6" />
-            <h1 className="Welcome-text text-[14px] sm:text-[16px] text-white font-semibold">
-              Frontend Developer
-            </h1>
-          </motion.div>
+    <section id="about" className="section">
+      <div className="container-x">
+        <SectionHeading eyebrow="About me" title="Building clean, responsive interfaces" />
 
-          <motion.p
-            variants={slideInFromLeft(0.8)}
-            className="text-lg text-gray-300 my-5 max-w-[600px] sm:max-w-none"
-          >
-            My name is Dilbər Əmrahova, and I am a front-end developer with a
-            passion for creating engaging, user-friendly digital experiences.
-            Currently, I am pursuing a degree in Information Technology at the
-            University of Economics. Throughout my learning journey, I’ve
-            developed a strong command of modern tools and technologies,
-            including:
-            <ul className="list-disc ml-5 mt-3">
-              <li>
-                <strong>Core Technologies:</strong> HTML5, CSS3, JavaScript
-                (ES6+)
-              </li>
-              <li>
-                <strong>JavaScript Libraries & Frameworks:</strong> React,
-                Next.js, Redux, Context API.js
-              </li>
-              <li>
-                <strong>Styling Tools:</strong> SASS/SCSS, Tailwind CSS, Styled
-                Components, CSS Modules
-              </li>
-              <li>
-                <strong>Version Control:</strong> Git, GitHub
-              </li>
-              <li>
-                <strong>UI/UX Principles:</strong> Responsive Design,
-                Mobile-First Approach
-              </li>
-              <li>
-                <strong>Testing:</strong> Jest, React Testing Library
-              </li>
-              <li>
-                <strong>Performance Optimization:</strong> Web Vitals,
-                Lighthouse
-              </li>
-              <li>
-                <strong>Additional Tools:</strong> TypeScript, RESTful APIs
-              </li>
-              <li>
-                <strong>Deployment:</strong> Netlify, Vercel
-              </li>
-            </ul>
-          </motion.p>
+        <div className="grid items-start gap-10 lg:grid-cols-[1.3fr_1fr]">
+          <Reveal className="space-y-5 text-lg leading-relaxed text-slate-400">
+            <p>
+              I'm a <span>Frontend Software Engineer</span>{" "}
+              with nearly 2 years of experience building web applications using
+              JavaScript, TypeScript, React.js, and Next.js.
+            </p>
+            <p>
+              I develop reusable, responsive interfaces, integrate REST APIs,
+              and work in Agile/Scrum teams. Today I'm a Junior Software
+              Engineer at <span>EPAM Systems</span>, where
+              I build booking flows, authentication and dashboards, and
+              Camunda-powered forms.
+            </p>
+            <p>
+              I'm currently expanding my expertise in{" "}
+              <span>Node.js, Express.js, MongoDB, and AWS</span>{" "}
+              toward full-stack engineering.
+            </p>
+          </Reveal>
+
+          <div className="grid grid-cols-2 gap-4">
+            {stats.map((stat, i) => (
+              <Reveal key={stat.label} delay={i * 0.08}>
+                <div className="card card-hover h-full p-6">
+                  <p
+                    className="font-display text-4xl font-bold text-violet-300"
+                  >
+                    <CountUp to={stat.to} decimals={stat.decimals} prefix={stat.prefix} />
+                  </p>
+                  <p className="mt-2 text-sm text-slate-400">{stat.label}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
-
-        <motion.div
-          variants={slideInFromRight(0.8)}
-          className="w-full h-full flex justify-center items-center"
-        >
-          <img
-            src="/mainIconsdark.svg"
-            alt="work icons"
-            className="w-[500px] lg:w-[600px]"
-          />
-        </motion.div>
-      </motion.div>
-    </div>
+      </div>
+    </section>
   );
 };
 

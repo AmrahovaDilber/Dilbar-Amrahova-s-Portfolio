@@ -1,30 +1,64 @@
-import { connectionType, NavlinkProps, techType } from "../type/types";
-// import { FaPhoneVolume } from "react-icons/fa6";
+import { connectionType, NavlinkProps } from "../type/types";
 import { MdOutlineEmail } from "react-icons/md";
 import { SiLinkedin } from "react-icons/si";
 import { FaGithub } from "react-icons/fa6";
 
-export const techs: techType[] = [
-  { src: "/html.png", name: "HTML", percent: 100 },
-  { src: "/cssic.webp", name: "CSS", percent: 95 },
-  { src: "/tailwindd.svg", name: "Tailwindcss", percent: 93 },
-  { src: "/sass.webp", name: "Sass", percent: 86 },
-  { src: "/jsicon.png", name: "Javascript", percent: 75 },
-  { src: "/typescript.png", name: "Typescript", percent: 70 },
-  { src: "/react.webp", name: "React", percent: 78 },
-  { src: "/git.png", name: "Git", percent: 81 },
-  { src: "/github.png", name: "Github", percent: 81 },
-  { src: "/nextjs.png", name: "Next.js", percent: 70 },
+export const skillGroups = [
+  {
+    title: "Frontend",
+    items: [
+      { name: "HTML", icon: "/html.png" },
+      { name: "CSS", icon: "/cssic.webp" },
+      { name: "JavaScript", icon: "/jsicon.png" },
+      { name: "TypeScript", icon: "/typescript.png" },
+      { name: "React", icon: "/react.webp" },
+      { name: "Next.js", icon: "/nextjs.png" },
+      { name: "Redux Toolkit", icon: "/redux.png" },
+      { name: "Formik / Yup" },
+    ],
+  },
+  {
+    title: "Styling & UI",
+    items: [
+      { name: "Tailwind CSS", icon: "/tailwindd.svg" },
+      { name: "Sass / SCSS", icon: "/sass.webp" },
+      { name: "CSS Modules" },
+      { name: "HeroUI" },
+      { name: "Material UI" },
+    ],
+  },
+  {
+    title: "Backend & Databases",
+    items: [
+      { name: "Node.js (Express.js)", icon: "/node-js.png" },
+      { name: "MongoDB & Mongoose" },
+      { name: "JWT" },
+      { name: "REST APIs" },
+    ],
+  },
+  {
+    title: "Testing",
+    items: [
+      { name: "Vitest" },
+      { name: "Jest" },
+      { name: "React Testing Library" },
+    ],
+  },
+  {
+    title: "Tools & DevOps",
+    items: [
+      { name: "Git", icon: "/git.png" },
+      { name: "GitHub" },
+      { name: "GitHub Actions (CI/CD)" },
+      { name: "AWS" },
+      { name: "Vercel" },
+      { name: "Netlify" },
+      { name: "Agile & Scrum" },
+    ],
+  },
 ];
 
 export const connectionData: connectionType[] = [
-  // {
-  //   id: 1,
-  //   name: "Phone",
-  //   infor: "+994 51 548 92 72",
-  //   icon: <FaPhoneVolume  size={24} />,
-  //   href: "tel:+994515489272",
-  // },
   {
     id: 2,
     name: "Email",
@@ -50,57 +84,69 @@ export const connectionData: connectionType[] = [
 
 export const educationData = [
   {
-    date: "05/2023 – 12/2023",
-    title: "Front-end Development",
-    text: "IT HUB Azerbaijan | EPAM UpSkill",
-  },
-  {
     date: "09/2022 – 05/2026",
-    title: "Information Technology",
-    text: "Azerbaijan State University of Economics - Bachelor",
+    title: "Information Technology (Bachelor)",
+    text: "Azerbaijan State University of Economics | Final GPA: 98.43/100",
   },
   {
     date: "02/2024 – 08/2024",
     title: "Front-end Development",
     text: "ATL Academy",
   },
+  {
+    date: "05/2023 – 11/2023",
+    title: "Front-end Development",
+    text: "IT HUB Azerbaijan | EPAM UpSkill",
+  },
 ];
 
 export const experienceData = [
   {
-    date: "07/2024 – Present",
+    date: "04/2026 – 12/2026",
     info: {
-      company: "Digigo Group",
-      job: "Front-end Developer | Freelance",
-      description:
-        "Developed a responsive e-commerce platform using React, integrating APIs for product data, shopping cart, and secure checkout. Utilized React hooks for state management and Tailwind CSS for mobile optimization.Implemented form validation and user authentication for enhanced security",
+      company: "EPAM Systems",
+      job: "Junior Software Engineer",
+      description: [
+        "Built location pages, dish and location carousels, and reservation flows for a restaurant booking app using React and TypeScript. Integrated REST APIs and wrote component tests with Vitest.",
+        "Implemented login, registration, protected routes, a responsive dashboard, and a multi-step cost estimation form for ProjectCostAI, an AI-powered MVP.",
+        "Developed digital registry services on the DRDP platform by building Form.io forms and integrating them with Camunda BPMN workflows.",
+        "Completed EPAM's Software Engineering training and passed the Core JavaScript L2 Technical Check.",
+      ],
     },
   },
   {
-    date: "12/2024 – 1/2025",
+    date: "12/2025 – Present",
     info: {
-      company: "Intern Intelligence",
-      job: "Front-end Developer | Intern",
-      description:
-        "Developed diverse projects using TypeScript, Firebase, and Tailwind CSS to enhance our skills with various technologies. These included a portfolio website to showcase our work and a movie app to explore interactive designs, leveraging the power of React and Next.js. Each project provided valuable hands-on experience and real-world development insights, focusing on building scalable and responsive applications.",
+      company: "Aplit",
+      job: "Front-end Developer",
+      description: [
+        "Developed Login, Register, Home, and Profile features using React and TypeScript.",
+        "Built reusable UI components, integrated REST APIs, and implemented token-based authentication.",
+      ],
     },
   },
   {
-    date: "06/2024 – Present",
+    date: "02/2025 – 04/2026",
+    info: {
+      company: "MilliSoft",
+      job: "Front-end Developer",
+      description: [
+        "Sensible Task Management System: developed features for task management, role-based access control, task assignments, real-time chat, notifications, and Kanban board workflow.",
+        "MasterSchool: developed a fully responsive course presentation website using HTML, CSS, and JavaScript.",
+        "MilliSoft Studio: built a responsive corporate website using Next.js, TypeScript, Tailwind CSS, and HeroUI, with multilingual support, EmailJS integration, and notifications.",
+        "SM Business: developed a responsive multi-page business education website using HTML, Tailwind CSS, and JavaScript, with interactive elements, sliders, and functional forms.",
+      ],
+    },
+  },
+  {
+    date: "12/2024 – 01/2025",
     info: {
       company: "Tripsee",
       job: "Front-end Developer",
-      description:
-        "Responsible for building and optimizing user interfaces, developing responsive layouts, and enhancing user experience using technologies like Next.js, Tailwind CSS, TypeScript, Redux, and Git. Additionally worked with REST APIs, server-side rendering.",
-    },
-  },
-  {
-    date: "11/2023 – 12/2023",
-    info: {
-      company: "4SİM / C4IR Azerbaijan",
-      job: "Front-end Developer | Intern",
-      description:
-        "Collaborated with a team at 4SIM Azerbaijan as a front-end developer,contributing to the design and implementation of user interfaces for web applications, ensuring responsiveness and optimal user experience.",
+      description: [
+        "Built responsive UI and hotel search/filter features using Next.js, TypeScript, and Tailwind CSS.",
+        "Integrated REST APIs and developed reusable frontend components based on Figma designs.",
+      ],
     },
   },
 ];
@@ -134,12 +180,42 @@ export const projectsData = [
 ];
 
 
-export const navLinks:NavlinkProps[] = [
+export const certificationsData = [
+  {
+    issuer: "EPAM Systems",
+    title: "Core JS L2",
+    date: "08/2026",
+    link: "https://drive.google.com/file/d/13Teq-Ocz_tgd0JGn4lywPdERACb7PsrU/view",
+  },
+  {
+    issuer: "Anthropic",
+    title: "Claude Code 101",
+    link: "https://verify.skilljar.com/c/3ciypw3np6to",
+  },
+  {
+    issuer: "EPAM UpSkill",
+    title: "Front-end Development",
+    date: "11/2023",
+    link: "https://certificates.epam.com/certificates/69624828-f004-4d7c-b3e6-570109b1433e",
+  },
+  {
+    issuer: "IT HUB",
+    title: "Front-end Development",
+    link: "https://bit.ly/3NWD1HT",
+  },
+  {
+    issuer: "Intern Intelligence",
+    title: "Frontend Development",
+    link: "https://drive.google.com/file/d/1vcdbT9yQ4DC6ZV8eG75wpvKhFeZxYUx0/view?usp=sharing",
+  },
+];
+
+export const navLinks: NavlinkProps[] = [
   { href: "#home", title: "Home" },
-  { href: "#skills", title: "Skills" },
   { href: "#about", title: "About" },
-  { href: "#education", title: "Education" },
+  { href: "#skills", title: "Skills" },
   { href: "#experience", title: "Experience" },
+  { href: "#education", title: "Education" },
   { href: "#projects", title: "Projects" },
   { href: "#contact", title: "Contact" },
 ];

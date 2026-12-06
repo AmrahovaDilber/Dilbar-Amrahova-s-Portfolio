@@ -1,58 +1,25 @@
-import React from "react";
-import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
+import { connectionData } from "../constant/data";
 
 const Footer: React.FC = () => {
   return (
-    <footer className="relative bg-black bg-opacity-80 text-white py-10 overflow-hidden">
-      <div className="absolute inset-0 bg-[url('/path-to-stars-image.jpg')] bg-cover opacity-20 pointer-events-none"></div>
-
-      <div className="relative z-10 max-w-4xl mx-auto text-center px-6">
-        <div className="flex justify-center space-x-6 mb-8">
-          <a
-            href="https://github.com/AmrahovaDilber"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 hover:text-purple-400 transition"
-            aria-label="GitHub"
-          >
-            <FaGithub size={30} />
-          </a>
-          <a
-            href="https://linkedin.com/in/dilber-amrahova"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 hover:text-purple-400 transition"
-            aria-label="LinkedIn"
-          >
-            <FaLinkedin size={30} />
-          </a>
-          <a
-            href="https://twitter.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 hover:text-purple-400 transition"
-            aria-label="Twitter"
-          >
-            <FaTwitter size={30} />
-          </a>
-        </div>
-
-        <div className="text-sm text-gray-400 space-y-2">
-          <p>
-            Email:{" "}
+    <footer className="border-t border-white/10 py-10">
+      <div className="container-x flex flex-col items-center justify-between gap-6 sm:flex-row">
+        <p className="text-sm text-slate-500">
+          © {new Date().getFullYear()} Dilbar Amrahova. All rights reserved.
+        </p>
+        <div className="flex items-center gap-3">
+          {connectionData.map((item) => (
             <a
-              href="mailto:dilberamrahova1@gmail.com"
-              className="hover:text-purple-400"
+              key={item.id}
+              href={item.href}
+              target={item.href.startsWith("http") ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              aria-label={item.name}
+              className="text-slate-500 transition-colors hover:text-violet-300"
             >
-              dilberamrahova1@gmail.com
+              {item.icon}
             </a>
-          </p>
-   
-        </div>
-
-        <div className="mt-6 text-gray-500 text-xs">
-          © {new Date().getFullYear()} Dilber Portfolio. Let's create something
-          amazing.
+          ))}
         </div>
       </div>
     </footer>

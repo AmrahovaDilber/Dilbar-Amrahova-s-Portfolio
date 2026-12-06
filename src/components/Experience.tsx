@@ -1,86 +1,72 @@
-import { VerticalTimeline, VerticalTimelineElement } from "react-vertical-timeline-component";
-import { motion } from "framer-motion";
-import "react-vertical-timeline-component/style.min.css";
+import { useRef } from "react";
+import { motion, useScroll } from "framer-motion";
 import { experienceData } from "../constant/data";
-import { SparklesPreview } from "./SparklesPreview";
+import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
 
-interface ExperienceData {
-  date: string;
-  info: {
-    company: string;
-    job: string;
-    description: string;
-  };
-}
 
-interface ExperienceCardProps {
-  experience: ExperienceData;
-}
-
-const ExperienceCard: React.FC<ExperienceCardProps> = ({ experience }) => {
-  const { company, job, description } = experience.info;
+const Experience: React.FC = () => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 65%", "end 70%"],
+  });
 
   return (
-    <VerticalTimelineElement
-      contentStyle={{
-        background: "rgb(23,11,42)",
-        color: "#fff",
-        borderRadius: "12px",
-        padding: "20px",
-        boxShadow: "0 4px 10px rgba(0, 0, 0, 0.3)",
-      }}
-      contentArrowStyle={{ borderRight: "7px solid #232631" }}
-      date={experience.date}
-      iconStyle={{
-        background: "#4a5568",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        border: "3px solid #fff",
-      }}
-      icon={
-        <div className="flex justify-center items-center w-full h-full">
-          <span className="text-white text-lg font-bold">
-            {job.charAt(0).toUpperCase()}
-          </span>
+    <section id="experience" className="section">
+      <div className="container-x">
+        <SectionHeading eyebrow="Experience" title="Where I've worked" />
+
+        <div ref={containerRef} className="relative">
+          <div className="absolute bottom-2 left-[7px] top-2 w-px bg-white/10" />
+          <motion.div
+            style={{ scaleY: scrollYProgress }}
+            className="absolute bottom-2 left-[6px] top-2 w-[3px] origin-top rounded-full bg-violet-500"
+          />
+
+          <div className="space-y-8">
+            {experienceData.map((item) => {
+              const current = item.date.includes("Present");
+              return (
+                <Reveal key={`${item.info.company}-${item.date}`} className="relative pl-10">
+                  <span
+                    className={`absolute left-0 top-7 h-[15px] w-[15px] rounded-full border-2 border-violet-400 bg-violet-500 ${
+                      current ? "animate-pulse-ring" : ""
+                    }`}
+                  />
+                  <div className="card card-hover p-6 sm:p-7">
+                    <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                      <div>
+                        <h3 className="font-display text-xl font-semibold text-white">
+                          {item.info.job}
+                        </h3>
+                        <p className="mt-1 font-medium text-violet-300">
+                          {item.info.company}
+                        </p>
+                      </div>
+                      <span className="flex w-fit shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-slate-300">
+                        {current && (
+                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                        )}
+                        {item.date}
+                      </span>
+                    </div>
+                    <ul className="space-y-3 text-[15px] leading-relaxed text-slate-400">
+                      {item.info.description.map((line) => (
+                        <li key={line} className="flex gap-3">
+                          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400" />
+                          <span>{line}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
-      }
-    >
-      <div>
-        <h3 className="text-white text-2xl font-bold mb-2">{job}</h3>
-        <p className="text-secondary text-lg font-semibold mb-4">{company}</p>
       </div>
-      <p className="text-gray-300 text-sm tracking-wide leading-relaxed">
-        {description}
-      </p>
-    </VerticalTimelineElement>
-  );
-};
-
-const Experience = () => {
-  return (
-    <div id='experience'>
-      <motion.div
-        variants={{
-          hidden: { opacity: 0, y: 20 },
-          visible: { opacity: 1, y: 0 },
-        }}
-        initial="hidden"
-        animate="visible"
-        transition={{ duration: 0.8 }}
-        className="mb-8"
-      >
-        <SparklesPreview>Work Experience</SparklesPreview>
-      </motion.div>
-
-      <div className="flex flex-col">
-        <VerticalTimeline layout="1-column-left">
-          {experienceData.map((experience, index) => (
-            <ExperienceCard key={`experience-${index}`} experience={experience} />
-          ))}
-        </VerticalTimeline>
-      </div>
-    </div>
+    </section>
   );
 };
 

@@ -1,72 +1,57 @@
-import React, { useEffect } from "react";
-import Skills from "../components/Skills";
-import Contact from "../components/Contact";
-import AboutMe from "../components/HeroSection";
-import HeroContent from "../components/AboutMe";
-import Education from "../components/Education";
+import { useEffect } from "react";
 import Header from "../components/Header";
+import HeroSection from "../components/HeroSection";
+import Marquee from "../components/Marquee";
+import AboutMe from "../components/AboutMe";
+import Skills from "../components/Skills";
+import Experience from "../components/Experience";
+import Education from "../components/Education";
+import { Projects } from "../components/Projects";
+import Contact from "../components/Contact";
 import Footer from "../components/Footer";
-import MagicCursor from "../components/MagicCursor";
 import BackToTop from "../components/BackToTop";
-import { TimelineDemo } from "../components/TimeLineDemo";
 import ProgressBar from "../components/ProgressBar";
-import { AnimatedTestimonialsDemo } from "../components/AnimatedProjectsDemo";
 
 const Home: React.FC = () => {
   useEffect(() => {
-    const loader = document.getElementById("loader");
-    if (loader) {
-      loader.classList.add("hidden");
-    }
+    const onMove = (e: MouseEvent) => {
+      const card = (e.target as HTMLElement).closest<HTMLElement>(".card");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    };
+    document.addEventListener("mousemove", onMove, { passive: true });
+    return () => document.removeEventListener("mousemove", onMove);
   }, []);
+
   return (
-    <main
-      className="relative w-full min-h-screen flex flex-col bg-black text-white overflow-x-hidden"
-      style={{
-        backgroundImage: `
-          radial-gradient(circle at 20% 50%, rgba(72, 61, 139, 0.8), transparent),
-          radial-gradient(circle at 80% 50%, rgba(25, 25, 112, 0.7), transparent),
-          url('/space-background.jpg')
-        `,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-        backgroundAttachment: "fixed",
-      }}
-    >
-      <ProgressBar></ProgressBar>
-      <MagicCursor />
-      <div className="relative z-20 flex flex-col">
-        <Header />
-        <section className="w-full py-8">
-          <AboutMe />
-        </section>
+    <div className="page-bg relative min-h-screen overflow-x-hidden text-slate-200">
+      <div className="page-grid pointer-events-none absolute inset-x-0 top-0 h-[900px]" />
 
-        <section className="w-full py-8">
-          <Skills />
-        </section>
-        <section className="w-full py-8">
-          <HeroContent />
-        </section>
-        <section className="w-full py-8">
-          <Education />
-        </section>
-        <section className="w-full">
-          <TimelineDemo></TimelineDemo>
-        </section>
-        <section id="projects" className="w-full py-8">
-          <AnimatedTestimonialsDemo></AnimatedTestimonialsDemo>
-        </section>
-        <section className="w-full py-8">
-          <Contact />
-        </section>
-
-        <section className="w-full">
-          <Footer />
-        </section>
-        <BackToTop></BackToTop>
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -left-40 top-1/4 h-[26rem] w-[26rem] animate-blob rounded-full bg-purple-600/15 blur-[110px]" />
+        <div className="absolute -right-32 top-1/2 h-[28rem] w-[28rem] animate-blob-slow rounded-full bg-cyan-500/10 blur-[120px]" />
+        <div className="absolute bottom-0 left-1/3 h-[24rem] w-[24rem] animate-blob rounded-full bg-violet-600/15 blur-[110px]" />
       </div>
-    </main>
+
+      <ProgressBar />
+      <Header />
+      <main className="relative z-10">
+        <HeroSection />
+        <Marquee />
+        <AboutMe />
+        <Skills />
+        <Experience />
+        <Education />
+        <Projects />
+        <Contact />
+      </main>
+      <div className="relative z-10">
+        <Footer />
+      </div>
+      <BackToTop />
+    </div>
   );
 };
 

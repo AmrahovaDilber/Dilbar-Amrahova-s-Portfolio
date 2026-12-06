@@ -2,77 +2,103 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/png" href="/log.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dilber Amrahova's Portfolio</title>
+    <meta name="theme-color" content="#07070d" />
+    <meta
+      name="description"
+      content="Dilbar Amrahova - Frontend Software Engineer building responsive web applications with React, TypeScript and Next.js."
+    />
+    <title>Dilbar Amrahova | Frontend Software Engineer</title>
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute("content", "#f7f6fb");
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="canonical" href="https://diberamrahova-portfolio.netlify.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dilbar Amrahova" />
+    <meta property="og:url" content="https://diberamrahova-portfolio.netlify.app/" />
+    <meta property="og:title" content="Dilbar Amrahova | Frontend Software Engineer" />
+    <meta
+      property="og:description"
+      content="Frontend Software Engineer building responsive web applications with React, TypeScript and Next.js. See my projects, experience and certifications."
+    />
+    <meta property="og:image" content="https://diberamrahova-portfolio.netlify.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dilbar Amrahova, Frontend Software Engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dilbar Amrahova | Frontend Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Frontend Software Engineer building responsive web applications with React, TypeScript and Next.js."
+    />
+    <meta name="twitter:image" content="https://diberamrahova-portfolio.netlify.app/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
       #loader {
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
+        inset: 0;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        background-color: #000;
+        gap: 18px;
+        background-color: #07070d;
         z-index: 9999;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
       }
-
-      .spinner {
-        width: 60px;
-        height: 60px;
-        position: relative;
-        margin-bottom: 1rem; /* Add spacing below the spinner */
-      }
-
-      .spinner div {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        border: 8px solid transparent;
-        border-top-color: #3b19c3;
+      #loader .ring {
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
-        animation: spin 1s linear infinite;
+        border: 3px solid rgba(255, 255, 255, 0.1);
+        border-top-color: #8b5cf6;
+        animation: spin 0.9s linear infinite;
       }
-
-      .spinner div:nth-child(2) {
-        border-top-color: #413d43;
-        animation-delay: -0.5s;
-      }
-
-      @keyframes spin {
-        0% {
-          transform: rotate(0deg);
-        }
-        100% {
-          transform: rotate(360deg);
-        }
-      }
-
       #loader p {
-        color: #ffffff;
-        font-size: 1.6rem;
-        font-family: "Arial", sans-serif;
-        margin-bottom: 30px;
+        color: #94a3b8;
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 0.9rem;
+        letter-spacing: 0.08em;
       }
-
       #loader.hidden {
         opacity: 0;
         visibility: hidden;
-        transition: opacity 0.5s ease, visibility 0.5s ease;
+      }
+      html[data-theme="light"] #loader {
+        background-color: #f7f6fb;
+      }
+      html[data-theme="light"] #loader .ring {
+        border-color: rgba(15, 23, 42, 0.12);
+        border-top-color: #7c3aed;
+      }
+      html[data-theme="light"] #loader p {
+        color: #475569;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
       }
     </style>
   </head>
   <body>
     <div id="loader">
-      <p>Dilber Amrahova's Portfolio</p>
-      <div class="spinner">
-        <div></div>
-        <div></div>
-      </div>
-    
+      <div class="ring"></div>
+      <p>DILBAR AMRAHOVA</p>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

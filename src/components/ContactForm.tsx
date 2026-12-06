@@ -1,6 +1,12 @@
 import { useState, useRef } from "react";
+import emailjs from "@emailjs/browser";
+import { FiSend } from "react-icons/fi";
 import { validationType } from "../type/types";
-import emailjs from '@emailjs/browser';
+
+type Status = "idle" | "sending" | "sent" | "error";
+
+const fieldClass =
+  "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-violet-400/60 focus:bg-white/[0.06] focus:outline-none focus:ring-2 focus:ring-violet-500/30";
 
 const ContactForm: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -9,125 +15,102 @@ const ContactForm: React.FC = () => {
     email: "",
     message: "",
   });
-
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<validationType>({});
+  const [status, setStatus] = useState<Status>("idle");
   const formRef = useRef<HTMLFormElement>(null);
 
   const validateForm = (): boolean => {
     const validationErrors: validationType = {};
 
     if (!formData.email.trim()) {
-      validationErrors.email = "Email is required!";
-    } else if (
-      !/^((?!\.)[\w\-_.]*[^.])@(\w+)(\.\w+(\.\w+)?[^.\W])$/.test(formData.email)
-    ) {
-      validationErrors.email = "Email is not valid!";
+      validationErrors.email = "Email is required";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      validationErrors.email = "Email is not valid";
     }
 
     if (!formData.firstName.trim()) {
-      validationErrors.firstName = "First name is required!";
-    } else if (formData.firstName.length < 6) {
-      validationErrors.firstName =
-        "First name must be at least 6 characters long!";
+      validationErrors.firstName = "First name is required";
     }
 
     if (!formData.lastName.trim()) {
-      validationErrors.lastName = "Last name is required!";
-    } else if (formData.lastName.length < 5) {
-      validationErrors.lastName =
-        "Last name must be at least 5 characters long!";
+      validationErrors.lastName = "Last name is required";
     }
 
     if (!formData.message.trim()) {
-      validationErrors.message = "Message is required!";
+      validationErrors.message = "Message is required";
     }
 
     setErrors(validationErrors);
-
     return Object.keys(validationErrors).length === 0;
   };
 
   const sendEmail = () => {
-    if (formRef.current) {
-      emailjs
-        .sendForm(
-          "service_38l5bqr", // Replace with your service ID
-          "template_fpr4tx2", // Replace with your template ID
-          formRef.current,
-          "tLHxzJLhqO4YWH7bh" // Replace with your public key
-        )
-        .then(
-          () => {
-            console.log("SUCCESS!");
-            alert("Your message has been sent successfully! We'll get back to you soon.");
-            setFormData({
-              firstName: "",
-              lastName: "",
-              email: "",
-              message: "",
-            }); // Clear form
-          },
-          (error) => {
-            console.error("FAILED...", error);
-            alert("Failed to send email. Please try again later.");
-          }
-        );
-    }
+    if (!formRef.current) return;
+    setStatus("sending");
+    emailjs
+      .sendForm(
+        "service_38l5bqr",
+        "template_fpr4tx2",
+        formRef.current,
+        "tLHxzJLhqO4YWH7bh"
+      )
+      .then(
+        () => {
+          setStatus("sent");
+          setFormData({ firstName: "", lastName: "", email: "", message: "" });
+        },
+        (error) => {
+          console.error("FAILED...", error);
+          setStatus("error");
+        }
+      );
   };
 
   const handleSubmitForm = (e: React.FormEvent) => {
     e.preventDefault();
-    if (validateForm()) {
-      sendEmail();
-    }
+    if (validateForm()) sendEmail();
   };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      [e.target.name]: e.target.value,
-    }));
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   return (
     <form
       ref={formRef}
-      className="max-w-[100%] sm:max-w-[50%] shadow-lg space-y-6 bg-[rgb(23,11,42)] rounded-xl w-full p-6"
       onSubmit={handleSubmitForm}
+      noValidate
+      className="card space-y-5 p-6 sm:p-8"
     >
-      <p className="text-xl sm:text-3xl font-bold text-white mb-6 sm:mb-8 text-center leading-relaxed">
-        Interested in working together? <br />
-        <span className="text-violet-400">Let’s connect!</span>
-      </p>
-
-      <div>
-        <input
-          type="text"
-          name="firstName"
-          value={formData.firstName}
-          onChange={handleChange}
-          placeholder="First Name"
-          className="w-full h-12 px-4 bg-[#1a1a33] text-white rounded-md border border-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-600"
-        />
-        {errors.firstName && (
-          <p className="text-sm text-red-500 mt-1">{errors.firstName}</p>
-        )}
-      </div>
-
-      <div>
-        <input
-          type="text"
-          name="lastName"
-          value={formData.lastName}
-          onChange={handleChange}
-          placeholder="Last Name"
-          className="w-full h-12 px-4 bg-[#1a1a33] text-white rounded-md border border-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-600"
-        />
-        {errors.lastName && (
-          <p className="text-sm text-red-500 mt-1">{errors.lastName}</p>
-        )}
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <input
+            type="text"
+            name="firstName"
+            value={formData.firstName}
+            onChange={handleChange}
+            placeholder="First name"
+            className={fieldClass}
+          />
+          {errors.firstName && (
+            <p className="mt-1.5 text-xs text-rose-400">{errors.firstName}</p>
+          )}
+        </div>
+        <div>
+          <input
+            type="text"
+            name="lastName"
+            value={formData.lastName}
+            onChange={handleChange}
+            placeholder="Last name"
+            className={fieldClass}
+          />
+          {errors.lastName && (
+            <p className="mt-1.5 text-xs text-rose-400">{errors.lastName}</p>
+          )}
+        </div>
       </div>
 
       <div>
@@ -137,10 +120,10 @@ const ContactForm: React.FC = () => {
           value={formData.email}
           onChange={handleChange}
           placeholder="Email"
-          className="w-full h-12 px-4 bg-[#1a1a33] text-white rounded-md border border-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-600"
+          className={fieldClass}
         />
         {errors.email && (
-          <p className="text-sm text-red-500 mt-1">{errors.email}</p>
+          <p className="mt-1.5 text-xs text-rose-400">{errors.email}</p>
         )}
       </div>
 
@@ -149,18 +132,34 @@ const ContactForm: React.FC = () => {
           name="message"
           value={formData.message}
           onChange={handleChange}
-          placeholder="Message"
-          className="h-13 p-4 bg-[#1a1a33] text-white w-full border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500 h-24"
+          placeholder="Tell me about your project or role"
+          rows={5}
+          className={`${fieldClass} resize-none`}
         />
         {errors.message && (
-          <p className="text-sm text-red-500 mt-1">{errors.message}</p>
+          <p className="mt-1.5 text-xs text-rose-400">{errors.message}</p>
         )}
       </div>
 
-      <div className="text-white w-[170px] cursor-pointer font-semibold text-lg rounded-full h-[40px] text-center bg-gradient-to-r from-indigo-500 to-purple-600">
-        <button type="submit" className="w-full h-full">
-          Send Message
+      <div className="flex flex-wrap items-center gap-4">
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="btn-primary disabled:opacity-60"
+        >
+          {status === "sending" ? "Sending..." : "Send message"}
+          <FiSend size={15} />
         </button>
+        {status === "sent" && (
+          <p className="text-sm text-emerald-400">
+            Message sent. Thank you, I'll get back to you soon.
+          </p>
+        )}
+        {status === "error" && (
+          <p className="text-sm text-rose-400">
+            Something went wrong. Please try again or email me directly.
+          </p>
+        )}
       </div>
     </form>
   );
